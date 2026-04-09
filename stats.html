@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NCKH - Thống kê người đã điền</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #fff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --primary: #1d4ed8;
+        --border: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      }
+      .hero {
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .section {
+        padding: 20px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .kpi {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .kpi .label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .kpi .value {
+        font-size: 28px;
+        font-weight: 800;
+        margin-top: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 14px;
+        vertical-align: top;
+      }
+      th {
+        background: #eff6ff;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      a,
+      button {
+        text-decoration: none;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .primary {
+        background: var(--primary);
+        color: white;
+      }
+      @media (max-width: 900px) {
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <h1>Thống kê số người đã điền khảo sát</h1>
+        <p>
+          Trang này dùng để xem có bao nhiêu người đã điền form, phân bố theo
+          đơn vị, chức vụ và mức kinh nghiệm.
+        </p>
+        <div class="actions">
+          <a class="primary" href="index.html">Quay lại form</a>
+          <a class="primary" href="report-dataset.html">Xem full report</a>
+          <button class="primary" type="button" onclick="resetStats()">Reset thống kê</button>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Tổng số người đã điền</div>
+            <div class="value" id="totalCount">0</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Số đơn vị</div>
+            <div class="value" id="orgCount">0</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Số chức vụ</div>
+            <div class="value" id="positionCount">0</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Kinh nghiệm TB</div>
+            <div class="value" id="avgExp">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section" style="margin-top: 18px">
+        <h2 style="margin-top: 0">Danh sách người đã điền</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Đơn vị</th>
+              <th>Chức vụ</th>
+              <th>Số năm kinh nghiệm</th>
+            </tr>
+          </thead>
+          <tbody id="respondentTable"></tbody>
+        </table>
+      </div>
+
+      <div class="card section" style="margin-top: 18px">
+        <h2 style="margin-top: 0">Thống kê theo đơn vị</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Đơn vị</th>
+              <th>Số người</th>
+            </tr>
+          </thead>
+          <tbody id="orgTable"></tbody>
+        </table>
+      </div>
+
+      <div class="card section" style="margin-top: 18px">
+        <h2 style="margin-top: 0">Thống kê theo chức vụ</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Chức vụ</th>
+              <th>Số người</th>
+            </tr>
+          </thead>
+          <tbody id="positionTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const dataset = JSON.parse(
+        localStorage.getItem("nckh_2026_lt_dataset") || "[]",
+      );
+
+      function groupCount(list, field) {
+        const map = {};
+        list.forEach((item) => {
+          const key = item[field] || "Không rõ";
+          map[key] = (map[key] || 0) + 1;
+        });
+        return map;
+      }
+
+      const totalCount = dataset.length;
+      const orgMap = groupCount(dataset, "organization");
+      const positionMap = groupCount(dataset, "position");
+      const avgExp = dataset.length
+        ? (
+            dataset.reduce(
+              (acc, item) => acc + Number(item.experience || 0),
+              0,
+            ) / dataset.length
+          ).toFixed(1)
+        : "0";
+
+      document.getElementById("totalCount").innerText = totalCount;
+      document.getElementById("orgCount").innerText =
+        Object.keys(orgMap).length;
+      document.getElementById("positionCount").innerText =
+        Object.keys(positionMap).length;
+      document.getElementById("avgExp").innerText = avgExp;
+
+      document.getElementById("respondentTable").innerHTML = dataset
+        .map(
+          (item, idx) => `
+      <tr><td>${idx + 1}</td><td>${item.fullName || ""}</td><td>${item.organization || ""}</td><td>${item.position || ""}</td><td>${item.experience || ""}</td></tr>
+    `,
+        )
+        .join("");
+
+      document.getElementById("orgTable").innerHTML = Object.entries(orgMap)
+        .map(
+          ([key, value]) => `
+      <tr><td>${key}</td><td>${value}</td></tr>
+    `,
+        )
+        .join("");
+
+      document.getElementById("positionTable").innerHTML = Object.entries(
+        positionMap,
+      )
+        .map(
+          ([key, value]) => `
+      <tr><td>${key}</td><td>${value}</td></tr>
+    `,
+        )
+        .join("");
+
+      function resetStats() {
+        const confirmed = confirm(
+          "Bạn có chắc muốn reset phần thống kê người đã điền không?",
+        );
+        if (!confirmed) return;
+        localStorage.removeItem("nckh_2026_lt_dataset");
+        localStorage.removeItem("nckh_2026_lt_responses");
+        alert("Đã reset thống kê người đã điền.");
+        window.location.reload();
+      }
+    </script>
+  </body>
+</html>

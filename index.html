@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NCKH 2026 LT - Biểu mẫu câu hỏi</title>
+    <style>
+      :root {
+        --bg: #f3eefb;
+        --card: #fff;
+        --text: #202124;
+        --muted: #5f6368;
+        --primary: #673ab7;
+        --border: #dadce0;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      .hero,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .hero {
+        margin-bottom: 18px;
+      }
+      .hero-top {
+        height: 10px;
+        background: var(--primary);
+      }
+      .hero-body {
+        padding: 20px;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .section-title {
+        background: var(--primary);
+        color: #fff;
+        padding: 12px 18px;
+        font-size: 28px;
+        font-weight: 700;
+        border-radius: 14px 14px 0 0;
+      }
+      .card-body {
+        padding: 18px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+      label {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .scale-note {
+        line-height: 1.7;
+        margin: 0;
+      }
+      .question {
+        margin-top: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+      .question-title {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+      .required {
+        color: #d93025;
+      }
+      .likert-wrap {
+        display: grid;
+        grid-template-columns: 160px 1fr 160px;
+        align-items: center;
+        gap: 12px;
+      }
+      .likert-extreme {
+        font-size: 14px;
+        text-align: center;
+      }
+      .likert-scale {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        text-align: center;
+      }
+      .likert-num {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+      .likert-option input {
+        width: 20px;
+        height: 20px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      button,
+      a {
+        border: none;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+      }
+      .subtle {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      @media (max-width: 768px) {
+        .meta {
+          grid-template-columns: 1fr;
+        }
+        .likert-wrap {
+          grid-template-columns: 1fr;
+        }
+        .likert-extreme {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-top"></div>
+        <div class="hero-body">
+          <h1>Biểu mẫu câu hỏi NCKH 2026 LT</h1>
+          <p>
+            Điền form như cũ. Mỗi lần submit sẽ tự lưu thành 1 dòng dữ liệu để
+            dùng cho full report thống kê.
+          </p>
+          <div class="actions" style="margin-top: 16px">
+            <a href="report-dataset.html">Mở full report</a>
+            <a href="stats.html">Xem thống kê người đã điền</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="surveyForm">
+        <div class="card" style="margin-bottom: 18px">
+          <div class="card-body">
+            <div class="meta">
+              <div class="field">
+                <label>Họ và tên</label
+                ><input type="text" name="fullName" required />
+              </div>
+              <div class="field">
+                <label>Đơn vị / Cơ quan</label
+                ><input type="text" name="organization" required />
+              </div>
+              <div class="field">
+                <label>Chức vụ</label
+                ><input type="text" name="position" required />
+              </div>
+              <div class="field">
+                <label>Số năm kinh nghiệm</label
+                ><input
+                  type="number"
+                  name="experience"
+                  min="0"
+                  max="50"
+                  required
+                />
+              </div>
+            </div>
+            <div class="subtle">
+              Mỗi lượt submit sẽ được lưu vào dataset nội bộ trên máy này.
+            </div>
+          </div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="actions">
+          <button type="submit">Lưu phiếu và cập nhật report</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const QUESTION_GROUPS = [
+        {
+          variable: "PU",
+          title: "1. Nhận thức hữu ích (PU)",
+          source: "Theo ảnh câu hỏi trong thư mục NCKH",
+          items: [
+            [
+              "PU1",
+              "Câu 1: Việc sử dụng AI giúp tôi hoàn thành công việc nhanh hơn so với khi không sử dụng",
+            ],
+            [
+              "PU2",
+              "Câu 2: AI góp phần nâng cao hiệu quả làm việc của tôi trong môi trường văn phòng",
+            ],
+            [
+              "PU3",
+              "Câu 3: AI giúp cải thiện chất lượng công việc, đặc biệt về độ chính xác và tính đầy đủ",
+            ],
+            [
+              "PU4",
+              "Câu 4: AI hỗ trợ tôi xử lý công việc dễ dàng và thuận tiện hơn",
+            ],
+            [
+              "PU5",
+              "Câu 5: AI cung cấp thông tin hữu ích giúp tôi đưa ra quyết định trong công việc",
+            ],
+          ],
+        },
+        {
+          variable: "PEOU",
+          title: "2.Nhận thức dễ sử dụng (PEOU)",
+          source: "Theo ảnh câu hỏi trong thư mục NCKH",
+          items: [
+            [
+              "PEOU1",
+              "Câu 1: Tôi có thể dễ dàng học cách sử dụng các công cụ AI trong công việc",
+            ],
+            [
+              "PEOU2",
+              "Câu 2: Việc sử dụng AI đối với tôi là đơn giản và không gây khó khăn",
+            ],
+            [
+              "PEOU3",
+              "Câu 3: Tôi không gặp nhiều trở ngại khi thao tác với các công cụ AI",
+            ],
+            [
+              "PEOU4",
+              "Câu 4: Tôi có thể nhanh chóng làm quen với các chức năng của AI",
+            ],
+          ],
+        },
+        {
+          variable: "FC",
+          title: "3. Điều kiện hỗ trợ công nghệ (FC)",
+          source: "NCKH 2026 LT",
+          items: [
+            ["FC1", "Câu 1: Tổ chức cung cấp đầy đủ thiết bị và hệ thống để sử dụng AI"],
+            ["FC2", "Câu 2: Tôi nhận được sự hỗ trợ kỹ thuật khi gặp vấn đề với AI"],
+            ["FC3", "Câu 3: Tổ chức có chương trình đào tạo giúp nhân viên sử dụng AI"],
+            ["FC4", "Câu 4: Hệ thống công nghệ thông tin của tổ chức đủ tốt để triển khai AI"],
+          ],
+        },
+        {
+          variable: "SI",
+          title: "4. Ảnh hưởng của tổ chức (SI)",
+          source: "NCKH 2026 LT",
+          items: [
+            ["SI1", "Câu 1: Lãnh đạo khuyến khích nhân viên sử dụng AI trong công việc"],
+            ["SI2", "Câu 2: Đồng nghiệp của tôi thường xuyên sử dụng AI"],
+            ["SI3", "Câu 3: Tổ chức khuyến khích đổi mới và ứng dụng công nghệ mới"],
+            ["SI4", "Câu 4: Tôi cảm thấy cần sử dụng AI vì môi trường làm việc xung quanh"],
+          ],
+        },
+        {
+          variable: "EP",
+          title: "5. Hiệu suất làm việc của nhân viên (EP)",
+          source: "NCKH 2026 LT",
+          items: [
+            ["EP1", "Câu 1: AI giúp tôi hoàn thành công việc hiệu quả hơn"],
+            ["EP2", "Câu 2: AI giúp tôi nâng cao năng suất làm việc"],
+            ["EP3", "Câu 3: AI giúp tôi giảm sai sót trong công việc"],
+            ["EP4", "Câu 4: AI giúp tôi cải thiện chất lượng công việc"],
+          ],
+        },
+      ];
+
+      const scaleLabels = ["1", "2", "3", "4", "5"];
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = QUESTION_GROUPS.map(
+        (group) => `
+      <div class="card" style="margin-bottom:18px;">
+        <div class="section-title">${group.title}</div>
+        <div class="card-body">
+          <p class="scale-note"><strong>Thang đo</strong><br>1 – Hoàn toàn không đồng ý<br>2 – Không đồng ý<br>3 – Bình thường<br>4 – Đồng ý<br>5 – Hoàn toàn đồng ý</p>
+          ${group.items
+            .map(
+              ([code, text]) => `
+            <div class="question">
+              <div class="question-title">${text} <span class="required">*</span></div>
+              <div class="likert-wrap">
+                <div class="likert-extreme">Hoàn toàn không đồng ý</div>
+                <div class="likert-scale">
+                  ${scaleLabels
+                    .map(
+                      (label, index) => `
+                    <label class="likert-option"><div class="likert-num">${label}</div><input type="radio" name="${code}" value="${index + 1}" required></label>
+                  `,
+                    )
+                    .join("")}
+                </div>
+                <div class="likert-extreme">Hoàn toàn đồng ý</div>
+              </div>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `,
+      ).join("");
+
+      document.getElementById("surveyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const row = {
+          fullName: form.get("fullName"),
+          organization: form.get("organization"),
+          position: form.get("position"),
+          experience: form.get("experience"),
+        };
+        QUESTION_GROUPS.forEach((group) =>
+          group.items.forEach(([code]) => {
+            row[code] = form.get(code);
+          }),
+        );
+        const dataset = JSON.parse(
+          localStorage.getItem("nckh_2026_lt_dataset") || "[]",
+        );
+        dataset.push(row);
+        localStorage.setItem("nckh_2026_lt_dataset", JSON.stringify(dataset));
+
+        const summaries = {};
+        QUESTION_GROUPS.forEach((group) => {
+          const values = group.items.map(([code]) => Number(row[code] || 0));
+          const mean = values.reduce((a, b) => a + b, 0) / values.length;
+          summaries[group.variable] = {
+            title: group.title,
+            source: group.source,
+            mean: Number(mean.toFixed(2)),
+            values,
+          };
+        });
+        const overallMean = Number(
+          (
+            Object.values(summaries).reduce((acc, item) => acc + item.mean, 0) /
+            Object.keys(summaries).length
+          ).toFixed(2),
+        );
+        const payload = {
+          respondent: {
+            fullName: row.fullName,
+            organization: row.organization,
+            position: row.position,
+            experience: Number(row.experience || 0),
+          },
+          answers: Object.fromEntries(
+            Object.entries(row).filter(
+              ([key]) =>
+                ![
+                  "fullName",
+                  "organization",
+                  "position",
+                  "experience",
+                ].includes(key),
+            ),
+          ),
+          summaries,
+          overallMean,
+          result:
+            overallMean >= 4
+              ? "Tác động rất tích cực"
+              : overallMean >= 3
+                ? "Tác động tích cực"
+                : overallMean >= 2
+                  ? "Tác động trung bình"
+                  : "Tác động thấp",
+          createdAt: new Date().toISOString(),
+        };
+        localStorage.setItem("nckh_2026_lt_payload", JSON.stringify(payload));
+        window.location.href = "report.html";
+      });
+    </script>
+  </body>
+</html>
